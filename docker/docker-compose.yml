@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  oran-rapp:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: oran-rapp
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=true
+      - LOG_LEVEL=DEBUG
+      - KAFKA_ENABLED=false
+    volumes:
+      - ../data:/app/data
+      - ../logs:/app/logs
+    networks:
+      - oran-network
+
+  # Optional: Kafka for testing (uncomment to use)
+  # kafka:
+  #   image: confluentinc/cp-kafka:7.5.0
+  #   container_name: oran-kafka
+  #   environment:
+  #     KAFKA_BROKER_ID: 1
+  #     KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+  #     KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+  #     KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+  #   depends_on:
+  #     - zookeeper
+  #   networks:
+  #     - oran-network
+  #
+  # zookeeper:
+  #   image: confluentinc/cp-zookeeper:7.5.0
+  #   container_name: oran-zookeeper
+  #   environment:
+  #     ZOOKEEPER_CLIENT_PORT: 2181
+  #   networks:
+  #     - oran-network
+
+networks:
+  oran-network:
+    driver: bridge
